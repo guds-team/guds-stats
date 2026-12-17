@@ -1,4 +1,4 @@
-import { AppWindow, CalendarDays, Globe, RotateCcw, UserPlus, X } from "lucide-react";
+import { AppWindow, CalendarDays, Globe, RotateCcw, Smartphone, UserPlus, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
 import { addDays, formatRange } from "../../lib/dates";
@@ -7,6 +7,7 @@ import {
   DEFAULT_FILTERS,
   GRANULARITIES,
   MAX_RANGE_DAYS,
+  PLATFORMS,
   PRESETS,
   REGISTRATION_METHODS,
   presetRange,
@@ -15,7 +16,7 @@ import {
   type Filters,
   type Preset,
 } from "../../lib/filters";
-import { COUNTRY_OPTIONS, appLabel, countryLabel, granularityLabel, methodLabel, presetLabel } from "../../lib/metrics";
+import { COUNTRY_OPTIONS, appLabel, countryLabel, granularityLabel, methodLabel, platformLabel, presetLabel } from "../../lib/metrics";
 
 const controlClass =
   "h-9 rounded-lg border bg-background pr-8 pl-3 text-sm transition-colors hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring";
@@ -95,7 +96,8 @@ export function FilterBar({
       value: methodLabel(filters.registered_via),
     },
     filters.app && { key: "app", label: t("filters.app"), value: appLabel(filters.app) },
-  ].filter(Boolean) as { key: "country" | "registered_via" | "app"; label: string; value: string }[];
+    filters.platform && { key: "platform", label: t("filters.platform"), value: platformLabel(filters.platform) },
+  ].filter(Boolean) as { key: "country" | "registered_via" | "app" | "platform"; label: string; value: string }[];
 
   return (
     <form
@@ -181,7 +183,7 @@ export function FilterBar({
         </Button>
       </div>
 
-      <div className="mt-2.5 grid gap-2 border-t pt-2.5 sm:grid-cols-3">
+      <div className="mt-2.5 grid gap-2 border-t pt-2.5 sm:grid-cols-2 lg:grid-cols-4">
         <Field id="f-country" label={t("filters.country")} icon={Globe}>
           <select
             id="f-country"
@@ -225,6 +227,21 @@ export function FilterBar({
           </select>
         </Field>
 
+        <Field id="f-platform" label={t("filters.platform")} icon={Smartphone}>
+          <select
+            id="f-platform"
+            className={`${controlClass} w-full pl-8`}
+            value={filters.platform}
+            onChange={(e) => set({ platform: e.target.value })}
+          >
+            <option value="">{t("filters.allPlatforms")}</option>
+            {PLATFORMS.map((p) => (
+              <option key={p} value={p}>
+                {platformLabel(p)}
+              </option>
+            ))}
+          </select>
+        </Field>
       </div>
 
       {chips.length > 0 && (

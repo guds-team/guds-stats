@@ -48,8 +48,8 @@ export interface Overview {
     date_to: string;
     granularity: "day" | "week" | "month";
     timezone: string;
-    filters: { country: string | null; registered_via: string | null; app: string | null };
-    filters_applied: Record<"country" | "registered_via" | "app", string[]>;
+    filters: { country: string | null; registered_via: string | null; app: string | null; platform?: string | null };
+    filters_applied: Record<"country" | "registered_via" | "app", string[]> & { platform?: string[] };
     previous_period: { date_from: string; date_to: string };
     generated_at: string;
   };
@@ -66,6 +66,12 @@ export interface Overview {
       wau: Compared;
       mau: Compared;
       tracking_since: string | null;
+      // GUDS-620: absent from older API versions.
+      stickiness?: Compared;
+      new_active?: Compared;
+      by_source?: { source: string; user_days: number }[];
+      live_today?: boolean;
+      devices?: DevicesSummary;
     };
     authentication: Funnel & {
       purpose: string;
@@ -87,6 +93,13 @@ export interface Overview {
       mau?: number | null;
       active_users?: number | null;
       dau_average?: number | null;
+      dau_new?: number | null;
+      devices_dau?: number | null;
+      devices_wau?: number | null;
+      devices_mau?: number | null;
+      guest_dau?: number | null;
+      devices_dau_average?: number | null;
+      guest_dau_average?: number | null;
     })[];
     authentication: (Bucket & Record<FunnelStageKey, number>)[];
     objects: (Bucket & Record<string, number>)[];
@@ -97,4 +110,15 @@ export interface Overview {
     app: { app: string; label: string; metrics: Record<string, Compared> }[];
     channel: (Funnel & { channel: string; delivery_confirmation: "supported" | "unsupported" })[];
   };
+}
+
+/** App installs active from the foreground ping, guests included (GUDS-620). */
+export interface DevicesSummary {
+  dau_average: Compared;
+  wau: Compared;
+  mau: Compared;
+  guest_dau_average: Compared;
+  stickiness: Compared;
+  live_today: boolean;
+  tracking_since: string | null;
 }

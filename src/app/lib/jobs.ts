@@ -70,7 +70,7 @@ export function parseJobsFilters(params: URLSearchParams, today: string): JobsFi
 
 export function serializeJobsFilters(filters: JobsFilters): URLSearchParams {
   const params = serializeFilters({ period: filters.period, date_from: filters.date_from, date_to: filters.date_to,
-    granularity: "day", country: "", registered_via: "", app: "" });
+    granularity: "day", country: "", registered_via: "", app: "", platform: "" });
   if (filters.status !== "completed") params.set("status", filters.status);
   if (filters.worker) params.set("worker", filters.worker);
   if (filters.client) params.set("client", filters.client);

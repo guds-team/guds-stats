@@ -53,10 +53,11 @@ describe("URL round trip", () => {
       country: "UZ",
       registered_via: "telegram",
       app: "daily_works",
+      platform: "ios",
     };
     const query = serializeFilters(filters).toString();
     expect(query).toBe(
-      "period=custom&date_from=2026-09-01&date_to=2026-09-30&granularity=week&country=UZ&registered_via=telegram&app=daily_works",
+      "period=custom&date_from=2026-09-01&date_to=2026-09-30&granularity=week&country=UZ&registered_via=telegram&app=daily_works&platform=ios",
     );
     expect(parse(query)).toEqual(filters);
   });
@@ -88,13 +89,14 @@ describe("URL round trip", () => {
 });
 
 it("resolves the period and passes every filter to the API", () => {
-  expect(toApiParams(parse("period=this_month&granularity=month&country=KZ&registered_via=google&app=jobs"), TODAY)).toEqual({
+  expect(toApiParams(parse("period=this_month&granularity=month&country=KZ&registered_via=google&app=jobs&platform=android"), TODAY)).toEqual({
     date_from: "2026-10-01",
     date_to: "2026-10-15",
     granularity: "month",
     country: "KZ",
     registered_via: "google",
     app: "jobs",
+    platform: "android",
   });
 });
 

@@ -19,7 +19,7 @@ import { ObjectsPanel } from "../components/stats/ObjectsPanel";
 import { RegistrationsPanel } from "../components/stats/RegistrationsPanel";
 import { DashboardSkeleton, ErrorState } from "../components/stats/states";
 import { ApiError } from "../lib/api";
-import { formatDateTime, formatRange, todayInStatsTimezone } from "../lib/dates";
+import { formatDateTime, formatDay, formatRange, todayInStatsTimezone } from "../lib/dates";
 import { hasDimensionFilters, parseFilters, serializeFilters, toApiParams, type Filters } from "../lib/filters";
 import { countryLabel, granularityLabel, lastBucket, methodLabel, objectLabel, seriesColor } from "../lib/metrics";
 import { bucketTitle } from "../components/stats/chartParts";
@@ -58,6 +58,8 @@ const OUTCOMES = [
 function SummaryCards({ data, today }: { data: Overview; today: string }) {
   const { t } = useTranslation();
   const { users, activity } = data.summary;
+  const devices = activity.devices;
+  const percent = (value: number | null) => (value == null ? formatNumber(value) : `${formatNumber(value)} %`);
   const granularity = data.meta.granularity;
   const daily = granularity === "day";
   const objects = data.summary.objects;
@@ -134,6 +136,71 @@ function SummaryCards({ data, today }: { data: Overview; today: string }) {
           />
         </div>
       </section>
+
+      {devices && activity.stickiness && activity.new_active && (
+        <section aria-labelledby="engagement-title" className="space-y-3">
+          <SectionTitle
+            id="engagement-title"
+            title={t("dashboard.sections.engagement")}
+            hint={[
+              t("dashboard.sections.engagementHint"),
+              activity.live_today ? t("dashboard.liveToday") : "",
+              devices.tracking_since
+                ? devices.tracking_since > data.meta.date_from
+                  ? t("dashboard.devicesSince", { date: formatDay(devices.tracking_since, true) })
+                  : ""
+                : t("dashboard.devicesNotTracked"),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          />
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+            <MetricCard
+              title={t("dashboard.cards.stickiness")}
+              metric={activity.stickiness}
+              polarity="up_is_good"
+              hint={t("dashboard.cards.stickinessHint")}
+              format={percent}
+            />
+            <MetricCard
+              title={t("dashboard.cards.newActive")}
+              polarity="up_is_good"
+              hint={t("dashboard.cards.newActiveHint")}
+              {...perBucket(
+                data.series.activity.map((p) => p.dau_new ?? null),
+                activity.new_active,
+              )}
+            />
+            <MetricCard
+              title={t("dashboard.cards.devicesDau")}
+              polarity="up_is_good"
+              hint={t("dashboard.cards.devicesDauHint")}
+              {...perBucket(
+                data.series.activity.map((p) => (daily ? p.devices_dau : p.devices_dau_average) ?? null),
+                devices.dau_average,
+                true,
+              )}
+            />
+            <MetricCard
+              title={t("dashboard.cards.devicesMau")}
+              metric={devices.mau}
+              polarity="up_is_good"
+              hint={t("dashboard.cards.devicesMauHint")}
+              spark={daily ? data.series.activity.map((p) => p.devices_mau ?? null) : undefined}
+            />
+            <MetricCard
+              title={t("dashboard.cards.guestDau")}
+              polarity="up_is_good"
+              hint={t("dashboard.cards.guestDauHint")}
+              {...perBucket(
+                data.series.activity.map((p) => (daily ? p.guest_dau : p.guest_dau_average) ?? null),
+                devices.guest_dau_average,
+                true,
+              )}
+            />
+          </div>
+        </section>
+      )}
 
       {outcomes.length > 0 && (
         <section aria-labelledby="outcomes-title" className="space-y-3">

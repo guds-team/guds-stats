@@ -499,3 +499,72 @@ describe("daily works report", () => {
     await waitFor(() => expect(reportCalls().at(-1)).toMatchObject({ status: "cancelled", date_from: "2026-10-09" }));
   });
 });
+
+describe("GA-like engagement (GUDS-622)", () => {
+  const compared = (value: number | null, previous: number | null) => ({
+    value,
+    previous,
+    change: value != null && previous != null ? value - previous : null,
+    change_percent: null,
+    comparison: value != null && previous != null ? "ok" : "unavailable",
+  });
+
+  /** The day fixture as the GUDS-620 API returns it: devices, stickiness, new users, sources. */
+  function withEngagement() {
+    const d = clone(dayFixture);
+    const activity = d.data.summary.activity as Overview["summary"]["activity"];
+    Object.assign(activity, {
+      stickiness: compared(25.5, 20),
+      new_active: compared(4, 2),
+      by_source: [
+        { source: "ping", user_days: 30 },
+        { source: "request_legacy", user_days: 10 },
+      ],
+      live_today: true,
+      devices: {
+        dau_average: compared(12, 10),
+        wau: compared(40, 35),
+        mau: compared(90, 80),
+        guest_dau_average: compared(3, 2),
+        stickiness: compared(13.33, 12.5),
+        live_today: true,
+        tracking_since: "2026-10-10",
+      },
+    });
+    d.data.series.activity.forEach((p, i) =>
+      Object.assign(p, { dau_new: i % 2, devices_dau: 10 + i, devices_wau: 30, devices_mau: 90, guest_dau: 3 }),
+    );
+    return d;
+  }
+
+  it("shows engagement cards, live today, device tracking start and sources", async () => {
+    serve(() => json(withEngagement()));
+    renderAt("/");
+    const section = await screen.findByRole("region", { name: "Faollik" });
+    expect(within(section).getByText("Qaytish darajasi (DAU/MAU)").closest(".shadow-card")!.textContent).toContain("25,5 %");
+    expect(within(section).getByText("Faol qurilmalar, 30 kun").closest(".shadow-card")!.textContent).toContain("90");
+    expect(section.textContent).toContain("Bugun jonli hisoblanadi");
+    expect(section.textContent).toContain("Qurilmalar");
+    const activity = screen.getByRole("region", { name: "Faol foydalanuvchilar" });
+    expect(activity.textContent).toContain("Ilovani ochdi 75 %");
+    expect(within(activity).getByRole("button", { name: "Faol qurilmalar" })).toBeTruthy();
+    expect(activity.querySelectorAll(".recharts-line").length).toBe(6);
+  });
+
+  it("sends the platform filter and keeps it in the URL", async () => {
+    serve(() => json(withEngagement()));
+    const router = renderAt("/?platform=ios");
+    await screen.findByRole("region", { name: "Faollik" });
+    expect(overviewCalls()[0].platform).toBe("ios");
+    expect((screen.getByLabelText("Platforma") as HTMLSelectElement).value).toBe("ios");
+    fireEvent.change(screen.getByLabelText("Platforma"), { target: { value: "android" } });
+    await waitFor(() => expect(router.state.location.search).toContain("platform=android"));
+  });
+
+  it("works with an API without the new fields", async () => {
+    serve(byGranularity);
+    renderAt("/");
+    await screen.findByRole("region", { name: "Faol foydalanuvchilar" });
+    expect(screen.queryByRole("region", { name: "Faollik" })).toBeNull();
+  });
+});

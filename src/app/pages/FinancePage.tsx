@@ -185,7 +185,7 @@ export function FinancePage() {
 
   const serialize = useCallback(
     (next: { period: Preset; date_from: string; date_to: string }) =>
-      serializeFilters({ ...next, granularity: "day", country: "", registered_via: "", app: "" }),
+      serializeFilters({ ...next, granularity: "day", country: "", registered_via: "", app: "", platform: "" }),
     [],
   );
   useEffect(() => {

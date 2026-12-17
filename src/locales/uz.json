@@ -145,7 +145,9 @@
       "day": "Kun",
       "week": "Hafta",
       "month": "Oy"
-    }
+    },
+    "platform": "Platforma",
+    "allPlatforms": "Barcha platformalar"
   },
   "labels": {
     "methods": {
@@ -219,6 +221,18 @@
       "en_route": "Yo'lda",
       "arrived": "Yetib keldi",
       "in_progress": "Bajarilmoqda"
+    },
+    "platforms": {
+      "ios": "iOS",
+      "android": "Android",
+      "web": "Veb"
+    },
+    "sources": {
+      "ping": "Ilovani ochdi",
+      "request": "Ekrandagi so'rov",
+      "request_legacy": "So'rov (eski ilova)",
+      "ws": "Chat / qo'ng'iroq",
+      "login": "Kirish"
     }
   },
   "charts": {
@@ -257,19 +271,31 @@
         "day": "Oxirgi kun oldingi kun bilan taqqoslanadi",
         "week": "Oxirgi hafta oldingi hafta bilan taqqoslanadi",
         "month": "Oxirgi oy oldingi oy bilan taqqoslanadi"
-      }
+      },
+      "engagement": "Faollik",
+      "engagementHint": "Aktiv = ilova ekranda ochiq, Google Analytics'dagidek; fondagi so'rovlar sanalmaydi"
     },
     "cards": {
       "newRegistrations": "Yangi ro'yxatdan o'tishlar",
       "newRegistrationsHint": "Davrda yaratilgan akkauntlar",
       "dau": "DAU (kunlik o'rtacha)",
-      "dauHint": "Davrning har bir kunidagi noyob faol foydalanuvchilar o'rtachasi",
+      "dauHint": "Davrning har bir kunida ilovani ochgan noyob foydalanuvchilarning o'rtachasi",
       "wau": "WAU",
-      "wauHint": "Davr oxirgi kuni bilan tugaydigan 7 kunda faol bo'lgan noyob foydalanuvchilar",
+      "wauHint": "Davrning oxirgi kuni bilan tugaydigan 7 kunda ilovani ochgan noyob foydalanuvchilar",
       "mau": "MAU",
-      "mauHint": "Davr oxirgi kuni bilan tugaydigan 30 kunda faol bo'lgan noyob foydalanuvchilar",
+      "mauHint": "Davrning oxirgi kuni bilan tugaydigan 30 kunda ilovani ochgan noyob foydalanuvchilar",
       "totalUsers": "Jami foydalanuvchilar",
-      "totalUsersHint": "Davr oxirigacha ro'yxatdan o'tgan va o'chirilmagan akkauntlar"
+      "totalUsersHint": "Davr oxirigacha ro'yxatdan o'tgan va o'chirilmagan akkauntlar",
+      "stickiness": "Qaytish darajasi (DAU/MAU)",
+      "stickinessHint": "O'rtacha DAU MAU'ning necha foizi: oylik foydalanuvchilarning qanchasi har kuni qaytadi",
+      "newActive": "Yangi faol foydalanuvchilar",
+      "newActiveHint": "Ro'yxatdan o'tgan kunida faol bo'lganlar",
+      "devicesDau": "Faol qurilmalar (kunlik o'rtacha)",
+      "devicesDauHint": "Kunda ochilgan ilova o'rnatmalari, mehmonlar bilan (ilova pingidan)",
+      "devicesMau": "Faol qurilmalar, 30 kun",
+      "devicesMauHint": "Davrning oxirgi kuni bilan tugaydigan 30 kunda ilovani ochgan noyob qurilmalar, mehmonlar bilan",
+      "guestDau": "Mehmonlar (kunlik o'rtacha)",
+      "guestDauHint": "Akkauntga kirmasdan ilovani ochgan qurilmalar"
     },
     "outcomeHints": {
       "dw_jobs_completed": "Davrda bajarib bo'lingan kunlik ishlar",
@@ -292,7 +318,10 @@
     "today": {
       "title": "Bugun — jonli",
       "open": "Jonli kuzatuvga o'tish"
-    }
+    },
+    "liveToday": "Bugun jonli hisoblanadi",
+    "devicesSince": "Qurilmalar {{date}} dan beri sanaladi",
+    "devicesNotTracked": "Ilova faollik pingini yubora boshlagach qurilmalar sanaladi"
   },
   "panels": {
     "registrations": {
@@ -311,8 +340,13 @@
         "wau": "WAU (7 kun)",
         "mau": "MAU (30 kun)",
         "active_users": "Faol foydalanuvchilar",
-        "dau_average": "O'rtacha DAU"
-      }
+        "dau_average": "O'rtacha DAU",
+        "dau_new": "Yangi faollar",
+        "devices_dau": "Faol qurilmalar",
+        "guest_dau": "Mehmonlar",
+        "devices_dau_average": "O'rtacha faol qurilmalar"
+      },
+      "sourcesTitle": "Kunning birinchi faolligi"
     },
     "objects": {
       "title": "Obyektlar dinamikasi",

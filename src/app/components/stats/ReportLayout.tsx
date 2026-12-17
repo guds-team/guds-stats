@@ -37,7 +37,7 @@ export function useReportPage<T>(path: string, extra: Record<string, string> = {
 
   const serialize = useCallback(
     (next: ReportFilters) => {
-      const query = serializeFilters({ ...next, country: "", registered_via: "", app: "" });
+      const query = serializeFilters({ ...next, country: "", registered_via: "", app: "", platform: "" });
       for (const [k, v] of new URLSearchParams(extraKey)) if (v) query.set(k, v);
       return query;
     },

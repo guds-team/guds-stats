@@ -145,7 +145,9 @@
       "day": "Day",
       "week": "Week",
       "month": "Month"
-    }
+    },
+    "platform": "Platform",
+    "allPlatforms": "All platforms"
   },
   "labels": {
     "methods": {
@@ -219,6 +221,18 @@
       "en_route": "On the way",
       "arrived": "Arrived",
       "in_progress": "In progress"
+    },
+    "platforms": {
+      "ios": "iOS",
+      "android": "Android",
+      "web": "Web"
+    },
+    "sources": {
+      "ping": "App opened",
+      "request": "Foreground request",
+      "request_legacy": "Request (old app)",
+      "ws": "Chat / call",
+      "login": "Login"
     }
   },
   "charts": {
@@ -257,19 +271,31 @@
         "day": "The last day compared with the day before",
         "week": "The last week compared with the week before",
         "month": "The last month compared with the month before"
-      }
+      },
+      "engagement": "Engagement",
+      "engagementHint": "Active = the app is open on screen, as in Google Analytics; background requests are not counted"
     },
     "cards": {
       "newRegistrations": "New registrations",
       "newRegistrationsHint": "Accounts created in the period",
       "dau": "DAU (daily average)",
-      "dauHint": "Average of unique active users on each day of the period",
+      "dauHint": "Average of unique users with the app open on screen on each day of the period",
       "wau": "WAU",
-      "wauHint": "Unique users active in the 7 days ending on the last day of the period",
+      "wauHint": "Unique users with the app open in the 7 days ending on the last day of the period",
       "mau": "MAU",
-      "mauHint": "Unique users active in the 30 days ending on the last day of the period",
+      "mauHint": "Unique users with the app open in the 30 days ending on the last day of the period",
       "totalUsers": "Total users",
-      "totalUsersHint": "Accounts registered by the end of the period and not deleted"
+      "totalUsersHint": "Accounts registered by the end of the period and not deleted",
+      "stickiness": "Stickiness (DAU/MAU)",
+      "stickinessHint": "Average DAU as a share of MAU: how many of the month's users come back every day",
+      "newActive": "New active users",
+      "newActiveHint": "Users active on the day they registered",
+      "devicesDau": "Active devices (daily average)",
+      "devicesDauHint": "App installs opened per day, guests included (from the app's foreground ping)",
+      "devicesMau": "Active devices, 30 days",
+      "devicesMauHint": "Unique app installs opened in the 30 days ending on the last day of the period, guests included",
+      "guestDau": "Guests (daily average)",
+      "guestDauHint": "Devices that opened the app without signing in"
     },
     "outcomeHints": {
       "dw_jobs_completed": "Daily works completed in the period",
@@ -292,7 +318,10 @@
     "today": {
       "title": "Today — live",
       "open": "Open live monitor"
-    }
+    },
+    "liveToday": "Today is counted live",
+    "devicesSince": "Devices are counted since {{date}}",
+    "devicesNotTracked": "Devices are counted once the app sends its activity ping"
   },
   "panels": {
     "registrations": {
@@ -311,8 +340,13 @@
         "wau": "WAU (7 days)",
         "mau": "MAU (30 days)",
         "active_users": "Active users",
-        "dau_average": "Average DAU"
-      }
+        "dau_average": "Average DAU",
+        "dau_new": "New active",
+        "devices_dau": "Active devices",
+        "guest_dau": "Guests",
+        "devices_dau_average": "Average active devices"
+      },
+      "sourcesTitle": "First activity of the day"
     },
     "objects": {
       "title": "Object trends",

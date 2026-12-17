@@ -15,6 +15,8 @@ export type Granularity = (typeof GRANULARITIES)[number];
 
 export const REGISTRATION_METHODS = ["phone", "email", "google", "apple", "telegram", "whatsapp", "unknown"] as const;
 export const APPS = ["jobs", "daily_works", "messaging", "wallet"] as const;
+/** Activity and devices only (GUDS-620). */
+export const PLATFORMS = ["ios", "android", "web"] as const;
 
 /** Same limit as the API (OverviewQuerySerializer.MAX_DAYS). */
 export const MAX_RANGE_DAYS = 731;
@@ -27,6 +29,7 @@ export interface Filters {
   country: string; // "" = all; ISO alpha-2 upper case or "unknown"
   registered_via: string;
   app: string;
+  platform: string;
 }
 
 export const DEFAULT_FILTERS: Filters = {
@@ -37,6 +40,7 @@ export const DEFAULT_FILTERS: Filters = {
   country: "",
   registered_via: "",
   app: "",
+  platform: "",
 };
 
 function oneOf<T extends string>(values: readonly T[], value: string | null, fallback: T): T {
@@ -51,6 +55,7 @@ export function parseFilters(params: URLSearchParams, today: string): Filters {
     granularity: oneOf(GRANULARITIES, params.get("granularity"), DEFAULT_FILTERS.granularity),
     registered_via: oneOf(REGISTRATION_METHODS, params.get("registered_via"), ""),
     app: oneOf(APPS, params.get("app"), ""),
+    platform: oneOf(PLATFORMS, params.get("platform"), ""),
   };
   const country = (params.get("country") ?? "").trim();
   if (country.toLowerCase() === "unknown") filters.country = "unknown";
@@ -82,6 +87,7 @@ export function serializeFilters(filters: Filters): URLSearchParams {
   if (filters.country) params.set("country", filters.country);
   if (filters.registered_via) params.set("registered_via", filters.registered_via);
   if (filters.app) params.set("app", filters.app);
+  if (filters.platform) params.set("platform", filters.platform);
   return params;
 }
 
@@ -106,7 +112,7 @@ export function presetRange(period: Preset, today: string, custom?: { from: stri
   }
 }
 
-export type ApiParams = Record<"date_from" | "date_to" | "granularity" | "country" | "registered_via" | "app", string>;
+export type ApiParams = Record<"date_from" | "date_to" | "granularity" | "country" | "registered_via" | "app" | "platform", string>;
 
 export function toApiParams(filters: Filters, today: string): ApiParams {
   const [date_from, date_to] = presetRange(filters.period, today, { from: filters.date_from, to: filters.date_to });
@@ -117,9 +123,10 @@ export function toApiParams(filters: Filters, today: string): ApiParams {
     country: filters.country,
     registered_via: filters.registered_via,
     app: filters.app,
+    platform: filters.platform,
   };
 }
 
 export function hasDimensionFilters(filters: Filters): boolean {
-  return Boolean(filters.country || filters.registered_via || filters.app);
+  return Boolean(filters.country || filters.registered_via || filters.app || filters.platform);
 }

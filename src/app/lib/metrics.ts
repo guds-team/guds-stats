@@ -7,7 +7,7 @@
 // shown as the API names it.
 
 import i18n, { currentLanguage, LOCALES, type Language } from "./i18n";
-import { APPS, GRANULARITIES, PRESETS, REGISTRATION_METHODS, type Granularity, type Preset } from "./filters";
+import { APPS, GRANULARITIES, PLATFORMS, PRESETS, REGISTRATION_METHODS, type Granularity, type Preset } from "./filters";
 import type { Compared, FunnelStageKey } from "./types";
 
 function includes<T extends string>(values: readonly T[], value: string): value is T {
@@ -28,6 +28,16 @@ export function methodLabel(method: string): string {
 
 export function appLabel(app: string): string {
   return includes(APPS, app) ? i18n.t(`labels.apps.${app}`) : app;
+}
+
+export const ACTIVITY_SOURCES = ["ping", "request", "request_legacy", "ws", "login"] as const;
+
+export function sourceLabel(source: string): string {
+  return includes(ACTIVITY_SOURCES, source) ? i18n.t(`labels.sources.${source}`) : source;
+}
+
+export function platformLabel(platform: string): string {
+  return includes(PLATFORMS, platform) ? i18n.t(`labels.platforms.${platform}`) : platform;
 }
 
 export const OBJECT_KEYS = [
